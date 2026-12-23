@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-{{digest}}'; base-uri 'none'; form-action {{if .UI}}'self'{{else}}'none'{{end}}; object-src 'none'">
+<link rel="icon" href="data:,">
+<title>{{if .Hops}}{{(index .Hops 0).Host}} · {{end}}TLS Trail</title>
+<style>{{css}}</style>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6m0 8h3V9H3v8h3m0-3h12v7H6zM17 11.5h1"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+<symbol id="i-Leaf" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V8a5 5 0 0 1 10 0v2M12 14v3"/></symbol>
+<symbol id="i-Intermediate" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
+<symbol id="i-Root" viewBox="0 0 24 24"><path d="m12 2 8 3v6q0 7-8 11-8-4-8-11V5zM8.5 11.5l2.5 2.4 4.8-5"/></symbol>
+<symbol id="i-Extra" viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM9 11h6m-6 4h4"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V4q4-3 8 0t7 0v10q-4 3-8 0t-7 0"/></symbol>
+<symbol id="i-chain" viewBox="0 0 24 24"><path d="m10 14 4-4m-6 .5-3 3a4 4 0 1 0 5.5 5.5l3-3M16 13.5l3-3A4 4 0 1 0 13.5 5l-3 3"/></symbol>
+<symbol id="i-logs" viewBox="0 0 24 24"><path d="M4 4h16v16H4zM8 8h8m-8 4h8m-8 4h5"/></symbol>
+<symbol id="i-packets" viewBox="0 0 24 24"><path d="M2 13h5l3-10 4 18 3-10 2 2h3"/></symbol>
+</svg>
+{{define "icon"}}<svg class="icon" aria-hidden="true"><use href="#i-{{.}}"/></svg>{{end}}
+{{define "badge"}}<span class="badge {{.}}"><i></i>{{label .}}</span>{{end}}
+
+<header><div class="wrap spread">
+<div class="brand"><svg width="33" height="33" viewBox="0 0 36 36" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="3.4" stroke-linecap="round" d="M5 25 17 10h14M5 25h13l12-15"/><circle cx="5" cy="25" r="4" fill="currentColor"/><circle cx="30" cy="10" r="4" fill="currentColor"/></svg><span>TLS<b>Trail</b></span><small>v{{.Version}}</small></div>
+<div class="actions">{{if .Hops}}<span class="stamp">{{instant .Time}}</span>{{if .UI}}<a class="button" href="?download=html">Save HTML</a><a class="button" href="?download=json">JSON</a>{{end}}<button class="button js-only" data-print>{{template "icon" "print"}}Print</button>{{else}}<small class="stamp">Local session</small>{{end}}</div>
+</div></header>
+
+<main class="wrap" data-group>
+{{with .UI}}
+<div class="console card">
+<div class="toolbar">
+<form method="post" id="trace" autocomplete="off">
+<input type="hidden" name="action" value="trace">
+<input type="text" name="target" inputmode="url" autocapitalize="off" spellcheck="false" maxlength="8192" placeholder="Enter a hostname or HTTPS URL" aria-label="Website to trace" required>
+<button type="submit" class="button start">Trace {{template "icon" "arrow"}}</button>
+</form>
+<button class="button js-only" aria-controls="options" aria-expanded="false" data-settings>Settings</button>
+</div>
+<div class="options" id="options">
+<div><label for="interface">Packet capture</label>
+<select form="trace" id="interface" name="capture"><option value="">Off · TLS records only</option>{{range .Interfaces}}<option {{if eq . $.UI.Capture}}selected{{end}}>{{.}}</option>{{end}}</select>
+<p>Capture just this connection with system tcpdump. Requires capture access on macOS or Linux.</p></div>
+<div><label><input form="trace" type="checkbox" name="proof" {{if .Proof}}checked{{end}}> Verify inclusion proofs</label><p>Contacts public CT logs. A leaf hash or tile request can reveal which certificate you inspected.</p></div>
+<div><b>Demo data</b>{{if .DemoEnabled}}<p>Remove the example now and on future starts. Your own trace stays intact.</p><form method="post"><button class="button" name="action" value="remove-demo">Remove demo data</button></form>{{else}}<p>Demo data removed. Live traces stay in memory until replaced or the session ends.</p>{{end}}</div>
+<div><b>Updates · v{{$.Version}}</b><p>Checks GitHub Releases without sending your trace. Startup checks are {{if .AutoCheck}}on{{else}}off{{end}}.</p>
+<form method="post"><button class="button" name="action" value="check-update">Check now</button>
+{{if .AutoCheck}}<button class="button" name="action" value="disable-updates">Disable startup checks</button>{{else}}<button class="button" name="action" value="enable-updates">Check on startup</button>{{end}}</form></div>
+</div>
+{{if .Message}}<p class="form-issue" role="alert">{{.Message}}</p>{{end}}
+<div class="run-options"><span>{{if .Capture}}TCP · {{.Capture}}{{else}}TLS records only{{end}}</span><span>{{if .Proof}}Online CT proofs enabled{{else}}Local SCT checks{{end}}</span></div>
+{{with .Update}}{{if .Text}}<p class="update{{if .Failed}} warn{{end}}" role="status">{{.Text}} {{if .URL}}<a href="{{.URL}}" rel="noopener noreferrer" target="_blank">View release ↗</a>{{end}}</p>{{end}}{{end}}
+</div>
+{{end}}
+{{if .Demo}}<div class="demo"><strong>Demo data</strong> Recorded example.com trace · {{date .Time}} · Local IP replaced. {{if .UI}}Run a trace to replace it or remove it in Settings.{{end}}</div>{{end}}
+{{if not .Hops}}<section class="empty"><span class="symbol Leaf">{{template "icon" "Leaf"}}</span><h1>Trace an HTTPS connection</h1><p>Enter a website above to inspect its certificate chain, trust paths and TLS records. The server receives a HEAD request only after validation.</p></section>{{end}}
+{{if gt (len .Hops) 1}}
+<nav class="hops" aria-label="Redirect chain">{{range $i,$h:=.Hops}}
+{{if $i}}{{template "icon" "arrow"}}{{end}}<button data-tab="{{$i}}" aria-pressed="{{eq $i 0}}"><i class="{{.Status}}"></i>{{inc $i}} · {{.Host}}</button>
+{{end}}</nav>
+{{end}}
+{{range $i,$h:=.Hops}}
+<article data-panel="{{$i}}" class="hop {{if eq $i 0}}active{{end}}" data-hop>
+<section class="hero spread">
+<div>
+<div class="eyebrow">{{if eq $.Mode "PEM"}}Saved chain{{else}}HTTPS trace{{if gt (len $.Hops) 1}} · Hop {{inc $i}} of {{len $.Hops}}{{end}}{{end}}</div>
+<div class="headline"><h1><bdi>{{.Host}}</bdi></h1>{{template "badge" .Status}}</div>
+<div class="meta">{{if .Remote}}<span>{{.Remote}}</span>{{end}}{{if .TLS}}<span>{{.TLS}}</span>{{end}}{{if .Group}}<span>{{.Group}}</span>{{end}}{{if .ALPN}}<span>ALPN {{.ALPN}}</span>{{end}}{{if eq $.Mode "PEM"}}Local analysis · No website request{{end}}</div>
+</div>
+<div class="metrics">
+<div><strong>{{elapsed .}}</strong><span>{{if eq $.Mode "PEM"}}Analysis{{else}}Hop time{{end}}</span></div>
+<div><strong>{{len .Wire}}</strong><span>Presented</span></div>
+<div><strong>{{.CT.Verified}}<em> / {{len .CT.SCTs}}</em></strong><span>Valid SCTs</span></div>
+</div>
+</section>
+
+{{if eq $.Mode "HTTPS"}}
+<details class="flow card">
+<summary>
+<span class="steps">{{range .Steps}}<span class="step {{.Status}}">
+<span class="step-head"><span class="marker">{{if eq .Status "pass"}}{{template "icon" "ok"}}{{else}}!{{end}}</span><b>{{.Name}}</b><small>{{ms .Millis}}</small></span>
+<span class="step-detail" title="{{.Detail}}">{{.Detail}}</span>
+</span>{{end}}</span>
+<span class="toggle">{{template "icon" "next"}}</span>
+</summary>
+<div class="flow-details"><dl class="facts">
+<div><dt>Addresses</dt><dd>{{range .Addresses}}<code>{{.}}</code> {{else}}None resolved{{end}}</dd></div>
+<div><dt>Connected peer</dt><dd>{{or .Remote "Unavailable"}}</dd></div>
+<div><dt>Server name indication</dt><dd>{{or .SNI "Unavailable or IP literal"}}</dd></div>
+<div><dt>Cipher suite</dt><dd><code>{{or .Cipher "Unavailable"}}</code></dd></div>
+<div><dt>Key exchange</dt><dd>{{or .Group "Unavailable"}}{{if .Retry}} · HelloRetryRequest{{end}}</dd></div>
+<div><dt>Request</dt><dd>{{if .HTTPStatus}}HEAD · {{.HTTP}} · {{.HTTPStatus}}{{if .Redirect}} → {{.Redirect}}{{end}}{{else}}No HTTP response{{end}}</dd></div>
+</dl><p>Times cover this connection. {{if .Interface}}TCP includes capture setup. {{end}}TLS includes the platform check. Verify covers the additional certificate and policy checks. Online proof lookups run separately.</p></div>
+</details>
+{{end}}
+
+{{if .Findings}}
+<details class="alerts card {{.Status}}" open>
+<summary><span>{{template "icon" "flag"}}{{len .Findings}} {{if eq (len .Findings) 1}}finding{{else}}findings{{end}}</span>{{template "icon" "next"}}</summary>
+{{range .Findings}}<div class="finding"><b class="{{.Status}}">{{code .Code}}</b><span>{{.Detail}}</span>{{if .Cert}}<button class="link" data-jump="{{.Cert}}">Cert #{{.Cert}} {{template "icon" "arrow"}}</button>{{end}}</div>{{end}}
+</details>
+{{end}}
+
+{{if .Certificates}}
+<div class="workspace" data-group>
+<nav class="tabs primary" aria-label="Report sections">
+<button data-tab="chain" aria-pressed="true">{{template "icon" "chain"}}Certificate chain</button>
+<button data-tab="verify" aria-pressed="false">{{template "icon" "Root"}}Verification <span class="count">{{len .Checks}}</span></button>
+<button data-tab="ct" aria-pressed="false">{{template "icon" "logs"}}Transparency <span class="count">{{len .CT.SCTs}}</span></button>
+{{if or .Packets .Records .Interface}}<button data-tab="packets" aria-pressed="false">{{template "icon" "packets"}}Packets &amp; records</button>{{end}}
+</nav>
+
+<section class="grid active" data-panel="chain">
+<aside class="card chain">
+<div class="spread chain-head"><h2>Trust path</h2>
+<select aria-label="Certificate path" class="js-only">{{range $n,$path:=.Routes}}<option value="{{$n}}">{{.Name}}{{if and .Status (ne .Status "pass")}} · {{label .Status}}{{end}}</option>{{end}}</select>
+</div>
+{{range $n,$path:=.Routes}}
+<div class="route {{if not $n}}selected{{end}}" data-path="{{$n}}">
+<h3 class="no-js">{{$path.Name}}</h3>
+{{if ne .Status "pass"}}<p class="route-note {{.Status}}">{{.Detail}}</p>{{end}}
+{{range $j,$id:=.IDs}}{{$c:=cert $h $id}}
+<button class="node" data-cert="{{$id}}" aria-pressed="{{eq $id 1}}">
+<span class="symbol {{$c.Role}}">{{template "icon" $c.Role}}</span>
+<span class="node-body"><span class="node-tags"><b>{{$c.Role}}</b> · {{$c.Source}} {{with $h.Issue $id}}<strong class="{{.}}">{{label .}}</strong>{{end}}</span>
+<span class="node-name"><bdi>{{$c.Name}}</bdi></span></span>
+{{template "icon" "next"}}
+</button>
+{{if and (ne $path.Name "All certificates") (lt (inc $j) (len $path.IDs))}}
+{{$parent:=index $path.IDs (inc $j)}}
+{{if in $c.SignedBy $parent}}<div class="edge"><span>{{template "icon" "ok"}}Signature verified</span></div>{{else}}<div class="edge warn"><span>No verified link</span></div>{{end}}
+{{end}}
+{{end}}
+</div>
+{{end}}
+<div class="chain-foot"><span>{{len .Wire}} presented</span><span>{{len .Certificates}} in inventory</span></div>
+</aside>
+
+<div class="card inspector">
+{{range $c:=.Certificates}}
+<section data-detail="{{.ID}}" class="cert {{if eq .ID 1}}selected{{end}}">
+<div class="spread cert-head"><div><div class="eyebrow">#{{printf "%02d" .ID}} · {{.Role}} certificate</div><h2><bdi>{{.Name}}</bdi></h2></div>
+<button class="button js-only" data-copy>{{template "icon" "copy"}}<span>Copy PEM</span></button></div>
+<div data-group>
+<nav class="tabs secondary" aria-label="Certificate {{.ID}} fields">
+<button data-tab="overview" aria-pressed="true">Overview</button>
+<button data-tab="extensions" aria-pressed="false">Extensions <span class="count">{{len .Extensions}}</span></button>
+<button data-tab="pem" aria-pressed="false">PEM</button>
+</nav>
+<div class="overview active" data-panel="overview">
+<div class="validity">
+<div class="spread"><span>Validity period</span><b class="{{if or ($.Time.After .NotAfter) ($.Time.Before .NotBefore)}}fail{{else if lt .Days 14}}warn{{else}}pass{{end}}">{{if $.Time.After .NotAfter}}Expired{{else if $.Time.Before .NotBefore}}Not yet valid{{else}}{{.Days}} full days left{{end}}</b></div>
+<div class="track"><span style="width:{{ratio . $.Time}}%"></span></div>
+<div class="spread dates"><time title="{{instant .NotBefore}}">{{date .NotBefore}}</time><time title="{{instant .NotAfter}}">{{date .NotAfter}}</time></div>
+</div>
+<dl class="facts">
+<div><dt>Public key</dt><dd>{{.Key}}</dd></div><div><dt>Signature algorithm</dt><dd>{{.Algorithm}}</dd></div>
+<div class="wide"><dt>Subject</dt><dd><bdi>{{or .Subject "Empty subject"}}</bdi></dd></div>
+<div class="wide"><dt>Issuer</dt><dd><bdi>{{.Issuer}}</bdi></dd></div>
+<div class="wide"><dt>Serial number · X.509 v{{.Version}}</dt><dd><code>{{.Serial}}</code></dd></div>
+<div class="wide"><dt>Certificate SHA-256</dt><dd><code>{{.Fingerprint}}</code></dd></div>
+<div class="wide"><dt>Public key SHA-256 · SPKI</dt><dd><code>{{.SPKI}}</code></dd></div>
+</dl></div>
+<div class="extensions" data-panel="extensions">
+<input type="search" class="js-only" placeholder="Filter by name, OID or value" aria-label="Filter certificate extensions">
+{{range .Extensions}}
+<details class="ext">
+<summary><span>{{template "icon" "next"}}<b>{{.Name}}</b></span>{{if .Critical}}<span class="critical">Critical</span>{{end}}<code>{{.OID}}</code></summary>
+<div class="ext-body">{{range .Values}}<div><bdi>{{.}}</bdi></div>{{end}}
+<details class="raw"><summary>Raw DER · hex</summary><code>{{.Hex}}</code></details></div>
+</details>
+{{else}}<p>No extensions.</p>{{end}}
+<p class="no-results" hidden>No matching extensions.</p>
+</div>
+<div class="pem" data-panel="pem"><pre>{{.PEM}}</pre></div>
+</div>
+</section>
+{{end}}
+</div>
+</section>
+
+<section class="verify" data-panel="verify">
+<div class="card pane">
+<h2>Trust paths</h2>
+<p>Server authentication is evaluated separately from the hostname and revocation evidence. Root snapshots use Go path building and selected issuance cutoffs. Browser decisions can differ.</p>
+{{range .Paths}}
+<div class="verification-row">
+<div><b>{{.Name}}</b>{{template "badge" .Status}}</div>
+<div><span>{{.Detail}}</span>{{if .IDs}}<div class="path-line">{{range $idx,$id:=.IDs}}{{if $idx}}{{template "icon" "arrow"}}{{end}}<button class="link" data-jump="{{$id}}">{{(cert $h $id).Name}}</button>{{end}}</div>{{end}}</div>
+</div>
+{{end}}
+</div>
+<div class="card pane"><h2>Certificate checks</h2>
+{{range .Checks}}
+<div class="verification-row"><div><b>{{.Name}}</b>{{template "badge" .Status}}</div><div>{{.Detail}}</div></div>
+{{end}}
+<p>OneCRL covers selected certificates and keys. A missing OCSP staple leaves the leaf’s revocation status unknown. The client does not fetch CRL or issuer URLs from certificates.</p></div>
+</section>
+
+<section data-panel="ct" class="card pane ct">
+<div class="spread"><h2>Certificate Transparency</h2>{{if .CT.MeetsPolicy}}<span class="badge pass"><i></i>Count and diversity met</span>{{else}}<span class="badge warn"><i></i>Review coverage</span>{{end}}</div>
+<p>Signed log list v{{$.LogVersion}} · {{instant $.LogTime}}. Checks {{.CT.Required}} distinct embedded logs or 2 TLS logs, across at least 2 operators.</p>
+<div class="ct-stats">
+<div><b>{{.CT.Verified}} / {{len .CT.SCTs}}</b>Valid signatures</div>
+<div><b>{{.CT.Operators}}</b>Eligible operators</div>
+<div><b>{{if $.Proofs}}{{proofs .CT}}{{else}}Not requested{{end}}</b>Verified inclusion proofs</div>
+</div>
+{{range .CT.SCTs}}
+<details class="sct">
+<summary>{{template "icon" "next"}}<span><b>{{or .Log "Unknown log"}}</b><small>{{.Source}}{{if .State}} · {{.State}}{{end}}</small></span>
+<span>{{if .Verified}}<strong class="pass">{{template "icon" "ok"}}Signature verified</strong>{{else}}<strong class="warn">Unverified signature</strong>{{end}}</span>
+<span class="{{if eq .Inclusion "verified"}}pass{{else if eq .Inclusion "unconfirmed"}}warn{{end}}">Inclusion {{.Inclusion}}</span></summary>
+<dl class="facts">
+<div><dt>Operator at issuance</dt><dd>{{or .Operator "Unknown"}}</dd></div>
+<div><dt>Timestamp</dt><dd>{{if .Time.IsZero}}Unavailable{{else}}{{.Time.UTC.Format "2006-01-02 15:04:05.000 UTC"}}{{end}}</dd></div>
+<div class="wide"><dt>Log ID · SHA-256</dt><dd><code>{{or .LogID "Unavailable"}}</code></dd></div>
+{{if .ProofDetail}}<div class="wide"><dt>Inclusion proof</dt><dd>{{.ProofDetail}}</dd></div>{{end}}
+{{if .Problem}}<div class="wide"><dt>Review</dt><dd class="warn">{{.Problem}}</dd></div>{{end}}
+</dl>
+</details>
+{{else}}<p>No signed certificate timestamps were available.</p>{{end}}
+<p>A signed certificate timestamp is a promise to log the certificate. {{if $.Proofs}}A verified proof ties its leaf hash to a signed tree head. An unavailable proof is inconclusive.{{else}}Use <code>-proof</code> to check inclusion against public logs. This discloses a leaf hash or tile requests to log operators.{{end}}</p>
+</section>
+{{if or .Packets .Records .Interface}}<div data-panel="packets">{{template "packets" .}}</div>{{end}}
+</div>
+{{else}}
+<div class="card pane"><h2>No certificate available</h2><p>The connection ended before a certificate chain could be inspected.</p></div>
+{{if or .Packets .Records .Interface}}{{template "packets" .}}{{end}}
+{{end}}
+</article>
+{{end}}
+</main>
+<footer class="wrap spread"><span>Policy snapshot · {{.Snapshot}} &nbsp; / &nbsp; Chrome v46 · Mozilla NSS · OneCRL</span><span>CT list v{{.LogVersion}} · Signature verified</span></footer>
+<div class="sr" aria-live="polite" id="notice"></div>
+<script>{{script}}</script>
+</body>
+</html>
+
+{{define "packets"}}
+<section class="card pane traffic">
+<div class="spread"><h2>Connection traffic</h2><select class="js-only" aria-label="Traffic direction" data-direction><option value="">Both directions</option><option>Sent</option><option>Received</option></select></div>
+<p>Only this connection is shown. Packet boundaries and TLS record boundaries can differ. Expand a row for header details.</p>
+{{if .Packets}}
+<h3>{{len .Packets}} TCP packets · {{.Interface}}</h3>
+<div class="traffic-key"><span>#</span><span>Time · UTC</span><span>Direction</span><span>Flags</span><span>Frame</span><span>Payload</span></div>
+{{range $idx,$frame:=.Packets}}
+<details class="tcp" data-dir="{{.Direction}}">
+<summary><span>{{inc $idx}}</span><time>{{.Time.UTC.Format "15:04:05.000000"}}</time><b class="{{.Direction}}">{{.Direction}}</b><b>{{.Flags}}</b><span>{{.Length}} B</span><span>{{.Payload}} B</span>{{template "icon" "next"}}</summary>
+<dl class="facts">
+<div><dt>Source</dt><dd><code>{{.Source}}</code></dd></div>
+<div><dt>Destination</dt><dd><code>{{.Destination}}</code></dd></div>
+<div><dt>Sequence</dt><dd>{{.Seq}}</dd></div><div><dt>Acknowledgment</dt><dd>{{.Ack}}</dd></div>
+<div><dt>Window · unscaled</dt><dd>{{.Window}}</dd></div><div><dt>TTL / hop limit</dt><dd>{{.TTL}}</dd></div></dl>
+</details>
+{{end}}
+{{else}}
+<p class="capture-note">{{if .Interface}}No TCP packets captured on {{.Interface}}. Check the capture finding above.{{else}}TCP capture is off. Use <code>-capture INTERFACE</code> on macOS or Linux to see SYN, ACK, sequence numbers and frame sizes.{{end}}</p>
+{{end}}
+{{if .Records}}
+<h3>{{len .Records}} TLS records</h3>
+<p>Observed in the TCP stream. Length includes the five-byte header. In TLS 1.3 encrypted records can carry handshake messages or application data.</p>
+<div class="traffic-key"><span>#</span><span>Time · UTC</span><span>Direction</span><span>Record</span><span>Length</span><span>Offset</span></div>
+{{range $idx,$record:=.Records}}
+<details data-dir="{{.Direction}}">
+<summary><span>{{inc $idx}}</span><time>{{.Time.UTC.Format "15:04:05.000000"}}</time><b class="{{.Direction}}">{{.Direction}}</b><b>{{.Type}}</b><span>{{.Length}} B</span><span>{{.Offset}} B</span>{{template "icon" "next"}}</summary>
+<dl class="facts"><div><dt>Legacy record version</dt><dd>{{.Version}}</dd></div><div><dt>Negotiated version</dt><dd>{{or $.TLS "Unavailable"}}</dd></div>
+<div><dt>Stream offset · {{.Direction}}</dt><dd>{{.Offset}} bytes</dd></div><div><dt>Record boundary</dt><dd>{{if .Complete}}Complete{{else}}Partial{{end}}</dd></div></dl>
+</details>
+{{end}}
+{{if eq (len .Records) 256}}<p>Showing the first 256 records.</p>{{end}}
+{{end}}
+</section>
+{{end}}

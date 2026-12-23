@@ -1,0 +1,1073 @@
+{
+  "version": "1.0.0",
+  "time": "2026-12-23T21:08:56.767452343Z",
+  "mode": "HTTPS",
+  "policy_snapshot": "2026-12-23",
+  "ct_list_version": "103.0",
+  "ct_list_time": "2026-12-23T13:59:01Z",
+  "proofs_requested": true,
+  "status": "pass",
+  "hops": [
+    {
+      "host": "example.com",
+      "status": "pass",
+      "addresses": [
+        "104.20.23.154",
+        "172.66.147.243"
+      ],
+      "remote": "104.20.23.154:443",
+      "capture_interface": "eth0",
+      "packets": [
+        {
+          "time": "2026-12-23T21:08:56.819124Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "SYN",
+          "frame_bytes": 74,
+          "tcp_payload_bytes": 0,
+          "sequence": 486385233,
+          "acknowledgment": 0,
+          "window": 65495,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.835983Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "SYN ACK",
+          "frame_bytes": 74,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571921628,
+          "acknowledgment": 486385234,
+          "window": 65408,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.836011Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 486385234,
+          "acknowledgment": 3571921629,
+          "window": 512,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.837546Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 1658,
+          "tcp_payload_bytes": 1592,
+          "sequence": 486385234,
+          "acknowledgment": 3571921629,
+          "window": 512,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.837805Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571921629,
+          "acknowledgment": 486386826,
+          "window": 4083,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.859032Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 5744,
+          "tcp_payload_bytes": 5678,
+          "sequence": 3571921629,
+          "acknowledgment": 486386826,
+          "window": 4096,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.85906Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 486386826,
+          "acknowledgment": 3571927307,
+          "window": 568,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.872352Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 130,
+          "tcp_payload_bytes": 64,
+          "sequence": 486386826,
+          "acknowledgment": 3571927307,
+          "window": 568,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.872733Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571927307,
+          "acknowledgment": 486386890,
+          "window": 4095,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.878632Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 158,
+          "tcp_payload_bytes": 92,
+          "sequence": 486386890,
+          "acknowledgment": 3571927307,
+          "window": 568,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.878794Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 127,
+          "tcp_payload_bytes": 61,
+          "sequence": 486386982,
+          "acknowledgment": 3571927307,
+          "window": 568,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.878923Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571927307,
+          "acknowledgment": 486386982,
+          "window": 4094,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.879031Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571927307,
+          "acknowledgment": 486387043,
+          "window": 4094,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.88832Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 128,
+          "tcp_payload_bytes": 62,
+          "sequence": 3571927307,
+          "acknowledgment": 486387043,
+          "window": 4096,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.888436Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 97,
+          "tcp_payload_bytes": 31,
+          "sequence": 486387043,
+          "acknowledgment": 3571927369,
+          "window": 568,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.888558Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 3571927369,
+          "acknowledgment": 486387074,
+          "window": 4095,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.89414Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 97,
+          "tcp_payload_bytes": 31,
+          "sequence": 3571927369,
+          "acknowledgment": 486387074,
+          "window": 4096,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.898243Z",
+          "direction": "Received",
+          "source": "104.20.23.154:443",
+          "destination": "192.0.2.1:59093",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 260,
+          "tcp_payload_bytes": 194,
+          "sequence": 3571927400,
+          "acknowledgment": 486387074,
+          "window": 4096,
+          "ttl_or_hop_limit": 63
+        },
+        {
+          "time": "2026-12-23T21:08:56.898336Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 486387074,
+          "acknowledgment": 3571927594,
+          "window": 592,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.898514Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK PSH",
+          "frame_bytes": 90,
+          "tcp_payload_bytes": 24,
+          "sequence": 486387074,
+          "acknowledgment": 3571927594,
+          "window": 592,
+          "ttl_or_hop_limit": 64
+        },
+        {
+          "time": "2026-12-23T21:08:56.898546Z",
+          "direction": "Sent",
+          "source": "192.0.2.1:59093",
+          "destination": "104.20.23.154:443",
+          "tcp_flags": "ACK FIN",
+          "frame_bytes": 66,
+          "tcp_payload_bytes": 0,
+          "sequence": 486387098,
+          "acknowledgment": 3571927594,
+          "window": 592,
+          "ttl_or_hop_limit": 64
+        }
+      ],
+      "tls_records": [
+        {
+          "time": "2026-12-23T21:08:56.837610343Z",
+          "direction": "Sent",
+          "type": "ClientHello",
+          "legacy_version": "TLS 1.0",
+          "length": 1592,
+          "stream_offset": 0,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.859158885Z",
+          "direction": "Received",
+          "type": "ServerHello",
+          "legacy_version": "TLS 1.2",
+          "length": 1215,
+          "stream_offset": 0,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.859164718Z",
+          "direction": "Received",
+          "type": "Change cipher spec",
+          "legacy_version": "TLS 1.2",
+          "length": 6,
+          "stream_offset": 1215,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.859168635Z",
+          "direction": "Received",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 4457,
+          "stream_offset": 1221,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.872431593Z",
+          "direction": "Sent",
+          "type": "Change cipher spec",
+          "legacy_version": "TLS 1.2",
+          "length": 6,
+          "stream_offset": 1592,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.87243351Z",
+          "direction": "Sent",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 58,
+          "stream_offset": 1598,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.878684635Z",
+          "direction": "Sent",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 92,
+          "stream_offset": 1656,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.878853218Z",
+          "direction": "Sent",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 61,
+          "stream_offset": 1748,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.88838501Z",
+          "direction": "Received",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 62,
+          "stream_offset": 5678,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.888459676Z",
+          "direction": "Sent",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 31,
+          "stream_offset": 1809,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.894192468Z",
+          "direction": "Received",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 31,
+          "stream_offset": 5740,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.898361301Z",
+          "direction": "Received",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 194,
+          "stream_offset": 5771,
+          "complete": true
+        },
+        {
+          "time": "2026-12-23T21:08:56.898528885Z",
+          "direction": "Sent",
+          "type": "Encrypted data",
+          "legacy_version": "TLS 1.2",
+          "length": 24,
+          "stream_offset": 1840,
+          "complete": true
+        }
+      ],
+      "sni": "example.com",
+      "tls": "TLS 1.3",
+      "cipher": "TLS_AES_128_GCM_SHA256",
+      "key_exchange": "X25519MLKEM768",
+      "alpn": "h2",
+      "http": "HTTP/2.0",
+      "http_status": 200,
+      "steps": [
+        {
+          "name": "DNS",
+          "status": "pass",
+          "detail": "2 addresses",
+          "ms": 18.773
+        },
+        {
+          "name": "TCP",
+          "status": "pass",
+          "detail": "104.20.23.154:443",
+          "ms": 49.839
+        },
+        {
+          "name": "TLS",
+          "status": "pass",
+          "detail": "TLS 1.3",
+          "ms": 36.352
+        },
+        {
+          "name": "Verify",
+          "status": "pass",
+          "detail": "7 checks",
+          "ms": 5.508
+        },
+        {
+          "name": "HTTP",
+          "status": "pass",
+          "detail": "HTTP/2.0 · 200",
+          "ms": 20.64
+        }
+      ],
+      "certificates": [
+        {
+          "id": 1,
+          "name": "example.com",
+          "role": "Leaf",
+          "source": "Server",
+          "subject": "CN=example.com",
+          "issuer": "CN=Cloudflare TLS Issuing ECC CA 3,O=SSL Corporation,C=US",
+          "signed_by": [
+            2
+          ],
+          "version": 3,
+          "serial": "77288510DF7E2B1D5B1EBC349A11DB61",
+          "not_before": "2026-11-24T23:48:34Z",
+          "not_after": "2027-02-22T23:53:08Z",
+          "days_left": 61,
+          "public_key": "ECDSA P-256",
+          "signature": "ECDSA-SHA256",
+          "sha256": "56986996436e5efd8e9355479c92c97ac3a5c1d25699783239674cb44d0c5220",
+          "spki_sha256": "01774d8f83b69231dbc81514fdcd1c6944c82844298acfef7750581ad6a2e668",
+          "extensions": [
+            {
+              "oid": "2.5.29.19",
+              "name": "Basic constraints",
+              "critical": true,
+              "values": [
+                "CA = false"
+              ],
+              "der_hex": "3000"
+            },
+            {
+              "oid": "2.5.29.35",
+              "name": "Authority key identifier",
+              "critical": false,
+              "values": [
+                "8303fde7f6f54a4d1541f4ed2216d3320a3eca66"
+              ],
+              "der_hex": "301680148303fde7f6f54a4d1541f4ed2216d3320a3eca66"
+            },
+            {
+              "oid": "1.3.6.1.5.5.7.1.1",
+              "name": "Authority information access",
+              "critical": false,
+              "values": [
+                "Issuer · http://i.cf-i.ssl.com/Cloudflare-TLS-I-E3.cer",
+                "OCSP · http://o.cf-i.ssl.com"
+              ],
+              "der_hex": "305e303906082b06010505073002862d687474703a2f2f692e63662d692e73736c2e636f6d2f436c6f7564666c6172652d544c532d492d45332e636572302106082b060105050730018615687474703a2f2f6f2e63662d692e73736c2e636f6d"
+            },
+            {
+              "oid": "2.5.29.17",
+              "name": "Subject alternative names",
+              "critical": false,
+              "values": [
+                "DNS · example.com",
+                "DNS · *.example.com"
+              ],
+              "der_hex": "301c820b6578616d706c652e636f6d820d2a2e6578616d706c652e636f6d"
+            },
+            {
+              "oid": "2.5.29.32",
+              "name": "Certificate policies",
+              "critical": false,
+              "values": [
+                "2.23.140.1.2.1",
+                "1.3.6.1.4.1.38064.1.3.1.1"
+              ],
+              "der_hex": "301a3008060667810c010201300e060c2b0601040182a93001030101"
+            },
+            {
+              "oid": "2.5.29.37",
+              "name": "Extended key usage",
+              "critical": false,
+              "values": [
+                "serverAuth"
+              ],
+              "der_hex": "300a06082b06010505070301"
+            },
+            {
+              "oid": "2.5.29.31",
+              "name": "CRL distribution points",
+              "critical": false,
+              "values": [
+                "http://c.cf-i.ssl.com/ae801ed1c55bb579d79208b0d772acfb8cc3a208.crl"
+              ],
+              "der_hex": "304a3048a046a0448642687474703a2f2f632e63662d692e73736c2e636f6d2f616538303165643163353562623537396437393230386230643737326163666238636333613230382e63726c"
+            },
+            {
+              "oid": "2.5.29.15",
+              "name": "Key usage",
+              "critical": true,
+              "values": [
+                "digitalSignature"
+              ],
+              "der_hex": "03020780"
+            },
+            {
+              "oid": "1.3.6.1.4.1.44363.44",
+              "name": "Delegated credentials",
+              "critical": false,
+              "values": [
+                "TLS credential delegation permitted (RFC 9345)"
+              ],
+              "der_hex": "0500"
+            },
+            {
+              "oid": "1.3.6.1.4.1.11129.2.4.2",
+              "name": "Signed certificate timestamps",
+              "critical": false,
+              "values": [
+                "See Certificate Transparency for signature results."
+              ],
+              "der_hex": "0481f300f100760046a23967c60db64687c66f3df999947693a6a611208457d555e7e3d0a1d9b646000001a20fff3d8100000403004730450221009a315c410943abd71a4b0c81685f9f9825a17e8d2be92363117cf49c40272e2902201f94d0a5bc2d76f292cef29764f4d6a64448bf3b1f15e38f80c2e1332311f5db0077001c9f682ce9faf0456950f81b968a87dddb3210d84ce6c8b2e382524ac4cf599f000001a20fff3d980000040300483046022100d49df94a653cda1ae3bb2bc9d23dd804ff82fddfba4f78fb95da8ea88cfd382f022100be6e4ff3dce92e4dd3ac01c647185135d21cab07f71a118b0dd8c02b5228718b"
+            }
+          ],
+          "pem": "-----BEGIN CERTIFICATE-----\nMIID6DCCA46gAwIBAgIQdyiFEN9+Kx1bHrw0mhHbYTAKBggqhkjOPQQDAjBRMQsw\nCQYDVQQGEwJVUzEYMBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMSgwJgYDVQQDDB9D\nbG91ZGZsYXJlIFRMUyBJc3N1aW5nIEVDQyBDQSAzMB4XDTI2MTEyNDIzNDgzNFoX\nDTI3MDIyMjIzNTMwOFowFjEUMBIGA1UEAwwLZXhhbXBsZS5jb20wWTATBgcqhkjO\nPQIBBggqhkjOPQMBBwNCAAQrVceWp7xP9fnqp+6Xpw5gej9vOU03S03SJjrJiP8b\n/4b2Bfzq5VvDsEke/JsZqC1kHCoeI7bUEkegBfBOhF33o4ICgTCCAn0wDAYDVR0T\nAQH/BAIwADAfBgNVHSMEGDAWgBSDA/3n9vVKTRVB9O0iFtMyCj7KZjBsBggrBgEF\nBQcBAQRgMF4wOQYIKwYBBQUHMAKGLWh0dHA6Ly9pLmNmLWkuc3NsLmNvbS9DbG91\nZGZsYXJlLVRMUy1JLUUzLmNlcjAhBggrBgEFBQcwAYYVaHR0cDovL28uY2YtaS5z\nc2wuY29tMCUGA1UdEQQeMByCC2V4YW1wbGUuY29tgg0qLmV4YW1wbGUuY29tMCMG\nA1UdIAQcMBowCAYGZ4EMAQIBMA4GDCsGAQQBgqkwAQMBATATBgNVHSUEDDAKBggr\nBgEFBQcDATBTBgNVHR8ETDBKMEigRqBEhkJodHRwOi8vYy5jZi1pLnNzbC5jb20v\nYWU4MDFlZDFjNTViYjU3OWQ3OTIwOGIwZDc3MmFjZmI4Y2MzYTIwOC5jcmwwDgYD\nVR0PAQH/BAQDAgeAMA8GCSsGAQQBgtpLLAQCBQAwggEFBgorBgEEAdZ5AgQCBIH2\nBIHzAPEAdgBGojlnxg22RofGbz35mZR2k6amESCEV9VV5+PQodm2RgAAAaIP/z2B\nAAAEAwBHMEUCIQCaMVxBCUOr1xpLDIFoX5+YJaF+jSvpI2MRfPScQCcuKQIgH5TQ\npbwtdvKSzvKXZPTWpkRIvzsfFeOPgMLhMyMR9dsAdwAcn2gs6frwRWlQ+BuWiofd\n2zIQ2EzmyLLjglJKxM9ZnwAAAaIP/z2YAAAEAwBIMEYCIQDUnflKZTzaGuO7K8nS\nPdgE/4L937pPePuV2o6ojP04LwIhAL5uT/Pc6S5N06wBxkcYUTXSHKsH9xoRiw3Y\nwCtSKHGLMAoGCCqGSM49BAMCA0gAMEUCIGhmvW/hbjx6VESJ5YjWkiUHJvGkOWD7\nTHbdskW7RuRKAiEA77Jlz7ToB3dwfNJarFfv6Mph/iLQHMagSpXTMRx56+U=\n-----END CERTIFICATE-----\n"
+        },
+        {
+          "id": 2,
+          "name": "Cloudflare TLS Issuing ECC CA 3",
+          "role": "Intermediate",
+          "source": "Server",
+          "subject": "CN=Cloudflare TLS Issuing ECC CA 3,O=SSL Corporation,C=US",
+          "issuer": "CN=SSL.com TLS Transit ECC CA R2,O=SSL Corporation,C=US",
+          "signed_by": [
+            3
+          ],
+          "version": 3,
+          "serial": "31EEE88AFB87CD9EF8336604743F9B27",
+          "not_before": "2025-05-29T19:49:45Z",
+          "not_after": "2035-05-27T19:49:44Z",
+          "days_left": 3076,
+          "public_key": "ECDSA P-256",
+          "signature": "ECDSA-SHA384",
+          "sha256": "f15f29abef73aa4dd9ab754baeae3685bdd3874b46b525071177628685718026",
+          "spki_sha256": "e38be21734c2fa1fcbfb7387460e11b39bf8f80729cc766f23d4e77b64433469",
+          "extensions": [
+            {
+              "oid": "2.5.29.19",
+              "name": "Basic constraints",
+              "critical": true,
+              "values": [
+                "CA = true",
+                "Path length ≤ 0"
+              ],
+              "der_hex": "30060101ff020100"
+            },
+            {
+              "oid": "2.5.29.35",
+              "name": "Authority key identifier",
+              "critical": false,
+              "values": [
+                "32a2c7d8588bff7fc03cf2556933eccecc1fbc97"
+              ],
+              "der_hex": "3016801432a2c7d8588bff7fc03cf2556933eccecc1fbc97"
+            },
+            {
+              "oid": "1.3.6.1.5.5.7.1.1",
+              "name": "Authority information access",
+              "critical": false,
+              "values": [
+                "Issuer · http://cert.ssl.com/SSL.com-TLS-T-ECC-R2.cer"
+              ],
+              "der_hex": "303a303806082b06010505073002862c687474703a2f2f636572742e73736c2e636f6d2f53534c2e636f6d2d544c532d542d4543432d52322e636572"
+            },
+            {
+              "oid": "2.5.29.32",
+              "name": "Certificate policies",
+              "critical": false,
+              "values": [
+                "2.5.29.32.0"
+              ],
+              "der_hex": "300830060604551d2000"
+            },
+            {
+              "oid": "2.5.29.37",
+              "name": "Extended key usage",
+              "critical": false,
+              "values": [
+                "clientAuth",
+                "serverAuth"
+              ],
+              "der_hex": "301406082b0601050507030206082b06010505070301"
+            },
+            {
+              "oid": "2.5.29.31",
+              "name": "CRL distribution points",
+              "critical": false,
+              "values": [
+                "http://crls.ssl.com/SSL.com-TLS-T-ECC-R2.crl"
+              ],
+              "der_hex": "30343032a030a02e862c687474703a2f2f63726c732e73736c2e636f6d2f53534c2e636f6d2d544c532d542d4543432d52322e63726c"
+            },
+            {
+              "oid": "2.5.29.14",
+              "name": "Subject key identifier",
+              "critical": false,
+              "values": [
+                "8303fde7f6f54a4d1541f4ed2216d3320a3eca66"
+              ],
+              "der_hex": "04148303fde7f6f54a4d1541f4ed2216d3320a3eca66"
+            },
+            {
+              "oid": "2.5.29.15",
+              "name": "Key usage",
+              "critical": true,
+              "values": [
+                "digitalSignature",
+                "keyCertSign",
+                "cRLSign"
+              ],
+              "der_hex": "03020186"
+            }
+          ],
+          "pem": "-----BEGIN CERTIFICATE-----\nMIIC4jCCAmmgAwIBAgIQMe7oivuHzZ74M2YEdD+bJzAKBggqhkjOPQQDAzBPMQsw\nCQYDVQQGEwJVUzEYMBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMSYwJAYDVQQDDB1T\nU0wuY29tIFRMUyBUcmFuc2l0IEVDQyBDQSBSMjAeFw0yNTA1MjkxOTQ5NDVaFw0z\nNTA1MjcxOTQ5NDRaMFExCzAJBgNVBAYTAlVTMRgwFgYDVQQKDA9TU0wgQ29ycG9y\nYXRpb24xKDAmBgNVBAMMH0Nsb3VkZmxhcmUgVExTIElzc3VpbmcgRUNDIENBIDMw\nWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAAT9HRQUjiNCkybPcNCJ17Eecqw+XVlS\ngd8c9dYludZ3B4ULjRKxKz9AuR9yBuD/QFIKk0n4yXGwfu7go0VRGER0o4IBIzCC\nAR8wEgYDVR0TAQH/BAgwBgEB/wIBADAfBgNVHSMEGDAWgBQyosfYWIv/f8A88lVp\nM+zOzB+8lzBIBggrBgEFBQcBAQQ8MDowOAYIKwYBBQUHMAKGLGh0dHA6Ly9jZXJ0\nLnNzbC5jb20vU1NMLmNvbS1UTFMtVC1FQ0MtUjIuY2VyMBEGA1UdIAQKMAgwBgYE\nVR0gADAdBgNVHSUEFjAUBggrBgEFBQcDAgYIKwYBBQUHAwEwPQYDVR0fBDYwNDAy\noDCgLoYsaHR0cDovL2NybHMuc3NsLmNvbS9TU0wuY29tLVRMUy1ULUVDQy1SMi5j\ncmwwHQYDVR0OBBYEFIMD/ef29UpNFUH07SIW0zIKPspmMA4GA1UdDwEB/wQEAwIB\nhjAKBggqhkjOPQQDAwNnADBkAjBkW/dgTArl36px6LVMWzfHLv0pFD+P9BoOYzir\nZ2aS2IwsQPHb0rQdZMY5NghTTk4CMCiwDU71fhtYVRulUc575HJroLXgj+BkpkBu\nbdHnb2+aPpCH7LP6QNQ/Xm9NiqdxAw==\n-----END CERTIFICATE-----\n"
+        },
+        {
+          "id": 3,
+          "name": "SSL.com TLS Transit ECC CA R2",
+          "role": "Intermediate",
+          "source": "Server",
+          "subject": "CN=SSL.com TLS Transit ECC CA R2,O=SSL Corporation,C=US",
+          "issuer": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "signed_by": [
+            4,
+            5
+          ],
+          "version": 3,
+          "serial": "604D8AF8D00BA8748B955853172C5F2E",
+          "not_before": "2022-10-21T17:02:23Z",
+          "not_after": "2037-10-17T17:02:22Z",
+          "days_left": 3950,
+          "public_key": "ECDSA P-384",
+          "signature": "ECDSA-SHA384",
+          "sha256": "5d1bc399274e649e1c72697de91a54ad725088c5221cb61e17ee9c290bc42a92",
+          "spki_sha256": "397ca3f6781ba8ef5c8cb78effeb7d1a097610fe094e75561eae0b13084533dc",
+          "extensions": [
+            {
+              "oid": "2.5.29.19",
+              "name": "Basic constraints",
+              "critical": true,
+              "values": [
+                "CA = true",
+                "Path length ≤ 1"
+              ],
+              "der_hex": "30060101ff020101"
+            },
+            {
+              "oid": "2.5.29.35",
+              "name": "Authority key identifier",
+              "critical": false,
+              "values": [
+                "898f2fa3e82ba014547bf356b8265f67380b9cd0"
+              ],
+              "der_hex": "30168014898f2fa3e82ba014547bf356b8265f67380b9cd0"
+            },
+            {
+              "oid": "1.3.6.1.5.5.7.1.1",
+              "name": "Authority information access",
+              "critical": false,
+              "values": [
+                "Issuer · http://cert.ssl.com/SSLcom-TLS-Root-2022-ECC.cer"
+              ],
+              "der_hex": "303e303c06082b060105050730028630687474703a2f2f636572742e73736c2e636f6d2f53534c636f6d2d544c532d526f6f742d323032322d4543432e636572"
+            },
+            {
+              "oid": "2.5.29.32",
+              "name": "Certificate policies",
+              "critical": false,
+              "values": [
+                "2.5.29.32.0"
+              ],
+              "der_hex": "303630340604551d2000302c302a06082b06010505070201161e68747470733a2f2f7777772e73736c2e636f6d2f7265706f7369746f7279"
+            },
+            {
+              "oid": "2.5.29.37",
+              "name": "Extended key usage",
+              "critical": false,
+              "values": [
+                "clientAuth",
+                "serverAuth"
+              ],
+              "der_hex": "301406082b0601050507030206082b06010505070301"
+            },
+            {
+              "oid": "2.5.29.31",
+              "name": "CRL distribution points",
+              "critical": false,
+              "values": [
+                "http://crls.ssl.com/SSLcom-TLS-Root-2022-ECC.crl"
+              ],
+              "der_hex": "30383036a034a0328630687474703a2f2f63726c732e73736c2e636f6d2f53534c636f6d2d544c532d526f6f742d323032322d4543432e63726c"
+            },
+            {
+              "oid": "2.5.29.14",
+              "name": "Subject key identifier",
+              "critical": false,
+              "values": [
+                "32a2c7d8588bff7fc03cf2556933eccecc1fbc97"
+              ],
+              "der_hex": "041432a2c7d8588bff7fc03cf2556933eccecc1fbc97"
+            },
+            {
+              "oid": "2.5.29.15",
+              "name": "Key usage",
+              "critical": true,
+              "values": [
+                "digitalSignature",
+                "keyCertSign",
+                "cRLSign"
+              ],
+              "der_hex": "03020186"
+            }
+          ],
+          "pem": "-----BEGIN CERTIFICATE-----\nMIIDNDCCArmgAwIBAgIQYE2K+NALqHSLlVhTFyxfLjAKBggqhkjOPQQDAzBOMQsw\nCQYDVQQGEwJVUzEYMBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMSUwIwYDVQQDDBxT\nU0wuY29tIFRMUyBFQ0MgUm9vdCBDQSAyMDIyMB4XDTIyMTAyMTE3MDIyM1oXDTM3\nMTAxNzE3MDIyMlowTzELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1NTTCBDb3Jwb3Jh\ndGlvbjEmMCQGA1UEAwwdU1NMLmNvbSBUTFMgVHJhbnNpdCBFQ0MgQ0EgUjIwdjAQ\nBgcqhkjOPQIBBgUrgQQAIgNiAARk532ZA1NckR7q+NgjraG/LOJjie8oaPbt1/Ds\nq2iudyvkdpcbUOvbWSgtb7g2uauNl8pMIp7uidkCP/16czqQjSvMLzo3g9oNtC1F\nG3NyCWVfeCE954tmP0f9CSnWFA+jggFZMIIBVTASBgNVHRMBAf8ECDAGAQH/AgEB\nMB8GA1UdIwQYMBaAFImPL6PoK6AUVHvzVrgmX2c4C5zQMEwGCCsGAQUFBwEBBEAw\nPjA8BggrBgEFBQcwAoYwaHR0cDovL2NlcnQuc3NsLmNvbS9TU0xjb20tVExTLVJv\nb3QtMjAyMi1FQ0MuY2VyMD8GA1UdIAQ4MDYwNAYEVR0gADAsMCoGCCsGAQUFBwIB\nFh5odHRwczovL3d3dy5zc2wuY29tL3JlcG9zaXRvcnkwHQYDVR0lBBYwFAYIKwYB\nBQUHAwIGCCsGAQUFBwMBMEEGA1UdHwQ6MDgwNqA0oDKGMGh0dHA6Ly9jcmxzLnNz\nbC5jb20vU1NMY29tLVRMUy1Sb290LTIwMjItRUNDLmNybDAdBgNVHQ4EFgQUMqLH\n2FiL/3/APPJVaTPszswfvJcwDgYDVR0PAQH/BAQDAgGGMAoGCCqGSM49BAMDA2kA\nMGYCMQC4SkI+e2cts1nTN9MCRil97z624WxLAp94hT7tNZGPZLe9YiLIyzgKqW/b\nE0b2h9ACMQCvV5XMRcunAylQaCQc4J/GwR1p7yrPC0DRWWeyLAkQWi5Ylta9DxlX\n74QFFksFCP0=\n-----END CERTIFICATE-----\n"
+        },
+        {
+          "id": 4,
+          "name": "SSL.com TLS ECC Root CA 2022",
+          "role": "Intermediate",
+          "source": "Server",
+          "subject": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "issuer": "CN=AAA Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+          "version": 3,
+          "serial": "173DCA60EA9F8E1026DAFCD72810E48E",
+          "not_before": "2025-08-01T00:00:00Z",
+          "not_after": "2028-12-31T23:59:59Z",
+          "days_left": 739,
+          "public_key": "ECDSA P-384",
+          "signature": "SHA256-RSA",
+          "sha256": "ba06d3d3e348fce7478cc84b422d0e638e9e221ef1a0b53adc14cc70e04b8ab8",
+          "spki_sha256": "1bf00d5c8f13c094dd17e00504cf0888850f12fd067fa1f92c0fdbf60b86e321",
+          "extensions": [
+            {
+              "oid": "2.5.29.35",
+              "name": "Authority key identifier",
+              "critical": false,
+              "values": [
+                "a0110a233e96f107ece2af29ef82a57fd030a4b4"
+              ],
+              "der_hex": "30168014a0110a233e96f107ece2af29ef82a57fd030a4b4"
+            },
+            {
+              "oid": "2.5.29.14",
+              "name": "Subject key identifier",
+              "critical": false,
+              "values": [
+                "898f2fa3e82ba014547bf356b8265f67380b9cd0"
+              ],
+              "der_hex": "0414898f2fa3e82ba014547bf356b8265f67380b9cd0"
+            },
+            {
+              "oid": "2.5.29.15",
+              "name": "Key usage",
+              "critical": true,
+              "values": [
+                "digitalSignature",
+                "keyCertSign",
+                "cRLSign"
+              ],
+              "der_hex": "03020186"
+            },
+            {
+              "oid": "2.5.29.19",
+              "name": "Basic constraints",
+              "critical": true,
+              "values": [
+                "CA = true",
+                "Path length ≤ 2"
+              ],
+              "der_hex": "30060101ff020102"
+            },
+            {
+              "oid": "2.5.29.37",
+              "name": "Extended key usage",
+              "critical": false,
+              "values": [
+                "serverAuth",
+                "clientAuth"
+              ],
+              "der_hex": "301406082b0601050507030106082b06010505070302"
+            },
+            {
+              "oid": "2.5.29.32",
+              "name": "Certificate policies",
+              "critical": false,
+              "values": [
+                "2.23.140.1.1",
+                "2.23.140.1.2.1",
+                "2.23.140.1.2.2",
+                "2.23.140.1.2.3",
+                "1.3.6.1.4.1.38064.1.3.1.1",
+                "1.3.6.1.4.1.38064.1.3.1.2",
+                "1.3.6.1.4.1.38064.1.3.1.3",
+                "1.3.6.1.4.1.38064.1.3.1.4",
+                "1.3.6.1.4.1.38064.1.3.1.5",
+                "1.3.6.1.4.1.38064.1.3.1.6"
+              ],
+              "der_hex": "3081873007060567810c01013008060667810c0102013008060667810c0102023008060667810c010203300e060c2b0601040182a93001030101300e060c2b0601040182a93001030102300e060c2b0601040182a93001030103300e060c2b0601040182a93001030104300e060c2b0601040182a93001030105300e060c2b0601040182a93001030106"
+            },
+            {
+              "oid": "2.5.29.31",
+              "name": "CRL distribution points",
+              "critical": false,
+              "values": [
+                "http://crl.comodoca.com/AAACertificateServices.crl"
+              ],
+              "der_hex": "303a3038a036a0348632687474703a2f2f63726c2e636f6d6f646f63612e636f6d2f414141436572746966696361746553657276696365732e63726c"
+            },
+            {
+              "oid": "1.3.6.1.5.5.7.1.1",
+              "name": "Authority information access",
+              "critical": false,
+              "values": [
+                "OCSP · http://ocsp.comodoca.com"
+              ],
+              "der_hex": "3026302406082b060105050730018618687474703a2f2f6f6373702e636f6d6f646f63612e636f6d"
+            }
+          ],
+          "pem": "-----BEGIN CERTIFICATE-----\nMIIEPjCCAyagAwIBAgIQFz3KYOqfjhAm2vzXKBDkjjANBgkqhkiG9w0BAQsFADB7\nMQswCQYDVQQGEwJHQjEbMBkGA1UECAwSR3JlYXRlciBNYW5jaGVzdGVyMRAwDgYD\nVQQHDAdTYWxmb3JkMRowGAYDVQQKDBFDb21vZG8gQ0EgTGltaXRlZDEhMB8GA1UE\nAwwYQUFBIENlcnRpZmljYXRlIFNlcnZpY2VzMB4XDTI1MDgwMTAwMDAwMFoXDTI4\nMTIzMTIzNTk1OVowTjELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1NTTCBDb3Jwb3Jh\ndGlvbjElMCMGA1UEAwwcU1NMLmNvbSBUTFMgRUNDIFJvb3QgQ0EgMjAyMjB2MBAG\nByqGSM49AgEGBSuBBAAiA2IABEUpNXP6wrgjzhR9qLFNoFs27iosU8NgCTWyJGYm\nacCzldZdkkAZDsalE3D07xJRKF3nzL35PIXBz5SQySvOkkJYWWf9lCcQZIxPBLFN\nSeR7T5v15wj4A4j3p8OSSxlUgaOCAZcwggGTMB8GA1UdIwQYMBaAFKARCiM+lvEH\n7OKvKe+CpX/QMKS0MB0GA1UdDgQWBBSJjy+j6CugFFR781a4Jl9nOAuc0DAOBgNV\nHQ8BAf8EBAMCAYYwEgYDVR0TAQH/BAgwBgEB/wIBAjAdBgNVHSUEFjAUBggrBgEF\nBQcDAQYIKwYBBQUHAwIwgZIGA1UdIASBijCBhzAHBgVngQwBATAIBgZngQwBAgEw\nCAYGZ4EMAQICMAgGBmeBDAECAzAOBgwrBgEEAYKpMAEDAQEwDgYMKwYBBAGCqTAB\nAwECMA4GDCsGAQQBgqkwAQMBAzAOBgwrBgEEAYKpMAEDAQQwDgYMKwYBBAGCqTAB\nAwEFMA4GDCsGAQQBgqkwAQMBBjBDBgNVHR8EPDA6MDigNqA0hjJodHRwOi8vY3Js\nLmNvbW9kb2NhLmNvbS9BQUFDZXJ0aWZpY2F0ZVNlcnZpY2VzLmNybDA0BggrBgEF\nBQcBAQQoMCYwJAYIKwYBBQUHMAGGGGh0dHA6Ly9vY3NwLmNvbW9kb2NhLmNvbTAN\nBgkqhkiG9w0BAQsFAAOCAQEAQ+Vw+0vuJDzwOCiGy95GwysrnGBYAFdba+jQTkXY\nvkJWGtID1xfyUhKf8tZupwURpkOoVB+9ZvsR15BZ8OSZrRw8Uh32Qz6bYale3PZ8\n0izAhlAwSWR0PD7MQxMUxY9b2GsCvSb8z1XgJxfMoZSRRCTVgWDhua7WB2MBdtN+\nA88zoXdY/PhVnox0NZbMxXdCSWc2yojUEO3AwcGEcTL9+I1w6A89onNQ0SKfGXs/\nXz6UajT8m0gH1BtdUUbur3aB3+n0zJ/U7u35DKiGv5mmNG81ldZrWjBTJ1T9fxVI\nWmmbTVzZvygNMtUumSs5DelljhlJAidAsTc+5iCBJmqRFg==\n-----END CERTIFICATE-----\n"
+        },
+        {
+          "id": 5,
+          "name": "SSL.com TLS ECC Root CA 2022",
+          "role": "Root",
+          "source": "Local trust",
+          "subject": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "issuer": "CN=SSL.com TLS ECC Root CA 2022,O=SSL Corporation,C=US",
+          "signed_by": [
+            4
+          ],
+          "version": 3,
+          "serial": "1403F5ABFB378B17405BE243B2A5D1C4",
+          "not_before": "2022-08-25T16:33:48Z",
+          "not_after": "2046-08-19T16:33:47Z",
+          "days_left": 7178,
+          "public_key": "ECDSA P-384",
+          "signature": "ECDSA-SHA384",
+          "sha256": "c32ffd9f46f936d16c3673990959434b9ad60aafbb9e7cf33654f144cc1ba143",
+          "spki_sha256": "1bf00d5c8f13c094dd17e00504cf0888850f12fd067fa1f92c0fdbf60b86e321",
+          "extensions": [
+            {
+              "oid": "2.5.29.19",
+              "name": "Basic constraints",
+              "critical": true,
+              "values": [
+                "CA = true"
+              ],
+              "der_hex": "30030101ff"
+            },
+            {
+              "oid": "2.5.29.35",
+              "name": "Authority key identifier",
+              "critical": false,
+              "values": [
+                "898f2fa3e82ba014547bf356b8265f67380b9cd0"
+              ],
+              "der_hex": "30168014898f2fa3e82ba014547bf356b8265f67380b9cd0"
+            },
+            {
+              "oid": "2.5.29.14",
+              "name": "Subject key identifier",
+              "critical": false,
+              "values": [
+                "898f2fa3e82ba014547bf356b8265f67380b9cd0"
+              ],
+              "der_hex": "0414898f2fa3e82ba014547bf356b8265f67380b9cd0"
+            },
+            {
+              "oid": "2.5.29.15",
+              "name": "Key usage",
+              "critical": true,
+              "values": [
+                "digitalSignature",
+                "keyCertSign",
+                "cRLSign"
+              ],
+              "der_hex": "03020186"
+            }
+          ],
+          "pem": "-----BEGIN CERTIFICATE-----\nMIICOjCCAcCgAwIBAgIQFAP1q/s3ixdAW+JDsqXRxDAKBggqhkjOPQQDAzBOMQsw\nCQYDVQQGEwJVUzEYMBYGA1UECgwPU1NMIENvcnBvcmF0aW9uMSUwIwYDVQQDDBxT\nU0wuY29tIFRMUyBFQ0MgUm9vdCBDQSAyMDIyMB4XDTIyMDgyNTE2MzM0OFoXDTQ2\nMDgxOTE2MzM0N1owTjELMAkGA1UEBhMCVVMxGDAWBgNVBAoMD1NTTCBDb3Jwb3Jh\ndGlvbjElMCMGA1UEAwwcU1NMLmNvbSBUTFMgRUNDIFJvb3QgQ0EgMjAyMjB2MBAG\nByqGSM49AgEGBSuBBAAiA2IABEUpNXP6wrgjzhR9qLFNoFs27iosU8NgCTWyJGYm\nacCzldZdkkAZDsalE3D07xJRKF3nzL35PIXBz5SQySvOkkJYWWf9lCcQZIxPBLFN\nSeR7T5v15wj4A4j3p8OSSxlUgaNjMGEwDwYDVR0TAQH/BAUwAwEB/zAfBgNVHSME\nGDAWgBSJjy+j6CugFFR781a4Jl9nOAuc0DAdBgNVHQ4EFgQUiY8vo+groBRUe/NW\nuCZfZzgLnNAwDgYDVR0PAQH/BAQDAgGGMAoGCCqGSM49BAMDA2gAMGUCMFXjIlbp\n15IkWE8elDIPDAI2wv2sdDJO4fscgIijzPvX6yv/N33w7deedWo1dlJF4AIxAMeN\nb0Igj762TVntd00pxCAgRWSGOlDGxK0tk/UYfXLtqc/ErFc2KAhl3zx5Zn6g6g==\n-----END CERTIFICATE-----\n"
+        }
+      ],
+      "presented_order": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "paths": [
+        {
+          "name": "Local trust",
+          "status": "pass",
+          "detail": "Server authentication path verified",
+          "certificate_ids": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "name": "Chrome roots",
+          "status": "pass",
+          "detail": "Server authentication path verified",
+          "certificate_ids": [
+            1,
+            2,
+            3,
+            5
+          ]
+        },
+        {
+          "name": "Mozilla roots",
+          "status": "pass",
+          "detail": "Server authentication path verified",
+          "certificate_ids": [
+            1,
+            2,
+            3,
+            5
+          ]
+        }
+      ],
+      "checks": [
+        {
+          "name": "Hostname",
+          "status": "pass",
+          "detail": "Subject alternative name matches example.com"
+        },
+        {
+          "name": "Leaf validity",
+          "status": "pass",
+          "detail": "2026-11-24 to 2027-02-22 UTC"
+        },
+        {
+          "name": "Mozilla OneCRL",
+          "status": "pass",
+          "detail": "Matches: 0 across 5 certificates"
+        },
+        {
+          "name": "eMudhra incident",
+          "status": "pass",
+          "detail": "Matches: 0 against 8 compromised intermediate keys"
+        },
+        {
+          "name": "Removed roots",
+          "status": "pass",
+          "detail": "Matches: 0 against 41 former Chrome or Mozilla TLS roots since the 2025 baseline"
+        },
+        {
+          "name": "CT signatures",
+          "status": "pass",
+          "detail": "4 of 4 signatures verified · 3 eligible operators"
+        },
+        {
+          "name": "OCSP staple",
+          "status": "pass",
+          "detail": "Signed good response · next update 2026-12-28T19:35:00Z"
+        }
+      ],
+      "transparency": {
+        "scts": [
+          {
+            "source": "Embedded",
+            "log_id": "46a23967c60db64687c66f3df999947693a6a611208457d555e7e3d0a1d9b646",
+            "log": "DigiCert Sphinx2027h1",
+            "operator": "DigiCert",
+            "log_state": "Usable",
+            "timestamp": "2026-11-24T23:58:35.393Z",
+            "signature_verified": true,
+            "eligible": true,
+            "inclusion": "verified",
+            "proof_detail": "Leaf 666782672 in a signed tree of 1157048631 entries"
+          },
+          {
+            "source": "Embedded",
+            "log_id": "1c9f682ce9faf0456950f81b968a87dddb3210d84ce6c8b2e382524ac4cf599f",
+            "log": "Sectigo Tiger2027h1",
+            "operator": "Sectigo",
+            "log_state": "Usable",
+            "timestamp": "2026-11-24T23:58:35.416Z",
+            "signature_verified": true,
+            "eligible": true,
+            "inclusion": "verified",
+            "proof_detail": "Leaf 1102472054 in a signed tree of 1645550669 entries"
+          },
+          {
+            "source": "TLS",
+            "log_id": "5ff9c0fba42dac78ce6442eb19ace081a29bd4e2fb53af0c633079e5058204c9",
+            "log": "Google PlumbersArms2027h1",
+            "operator": "Google",
+            "log_state": "Usable",
+            "timestamp": "2026-11-24T23:58:40.11Z",
+            "signature_verified": true,
+            "eligible": true,
+            "inclusion": "verified",
+            "proof_detail": "Leaf 1014342517 in a signed tree of 1578112678 entries"
+          },
+          {
+            "source": "TLS",
+            "log_id": "1c897407e6010a01293bb678dfd7a368ceb18cca521dcca4d386e4a32e5b5d04",
+            "log": "Google ParcelYard2027h1",
+            "operator": "Google",
+            "log_state": "Usable",
+            "timestamp": "2026-11-24T23:58:40.039Z",
+            "signature_verified": true,
+            "eligible": true,
+            "inclusion": "verified",
+            "proof_detail": "Leaf 1015211920 in a signed tree of 1578099521 entries"
+          }
+        ],
+        "verified_signatures": 4,
+        "operators": 3,
+        "required_embedded_logs": 2,
+        "meets_count_and_diversity": true,
+        "earliest_valid": "2026-11-24T23:58:35.393Z"
+      }
+    }
+  ]
+}

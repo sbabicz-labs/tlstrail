@@ -1,0 +1,6 @@
+.serena/
+.DS_Store
+/tlstrail
+/tlstrail.exe
+/dist/
+/tlstrail-*.html
