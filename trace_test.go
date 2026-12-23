@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/tls"
 	"crypto/x509"
 	"encoding/json"
 	"io"
@@ -132,8 +133,45 @@ func TestTrace(t *testing.T) {
 	o.roots = x509.NewCertPool()
 	before := calls.Load()
 	rejected := trace("/start")
-	if rejected.Status != fail || len(rejected.Hops[0].Certificates) == 0 || !hasFinding(rejected.Hops[0], "local_trust") || before != calls.Load() {
+	if rejected.Status != fail || rejected.Hops[0].HTTPAttempted() || len(rejected.Hops[0].Certificates) == 0 || !hasFinding(rejected.Hops[0], "local_trust") || before != calls.Load() {
 		t.Fatal("untrusted HTTPS request was sent or rejected chain lost")
+	}
+}
+
+func TestHTTPAfterVerification(t *testing.T) {
+	p, _ := example(t)
+	for _, protocol := range []uint16{tls.VersionTLS12, tls.VersionTLS13} {
+		for _, h2 := range []bool{false, true} {
+			for _, badStaple := range []bool{false, true} {
+				var calls atomic.Int32
+				srv := httptest.NewUnstartedServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+					calls.Add(1)
+					w.WriteHeader(http.StatusMethodNotAllowed)
+				}))
+				srv.Config.ErrorLog = log.New(io.Discard, "", 0)
+				srv.EnableHTTP2 = h2
+				srv.TLS = &tls.Config{MaxVersion: protocol, MinVersion: protocol}
+				srv.StartTLS()
+				if badStaple {
+					srv.TLS.Certificates[0].OCSPStaple = []byte("invalid")
+				}
+				roots := x509.NewCertPool()
+				roots.AddCert(srv.Certificate())
+				u, _ := target(srv.URL)
+				h := p.trace(t.Context(), u, nil, options{timeout: 3 * time.Second, roots: roots}).Hops[0]
+				srv.Close()
+				if h.TLS != tls.VersionName(protocol) || len(h.Records) < 2 || h.Records[1].Type != "ServerHello" {
+					t.Fatal("missing handshake evidence", h.TLS)
+				}
+				if badStaple {
+					if calls.Load() != 0 || h.HTTPAttempted() || !hasFinding(h, "ocsp") || h.Status != fail {
+						t.Fatal("invalid staple did not stop HTTP", h.TLS, h2)
+					}
+				} else if calls.Load() != 1 || !h.HTTPAttempted() || h.HTTPStatus != 405 || (h.HTTP == "HTTP/2.0") != h2 {
+					t.Fatal("wrong HTTP result", h.TLS, h.HTTP, h.HTTPStatus)
+				}
+			}
+		}
 	}
 }
 

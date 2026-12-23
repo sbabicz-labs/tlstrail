@@ -227,7 +227,8 @@ func (p *policy) exchange(ctx context.Context, u *url.URL, h *hop, roots *x509.C
 		defer tap.stop(h)
 	}
 	if tap.err != nil {
-		h.flag(warn, "capture", tap.err.Error(), 0)
+		// A capture warning affects the report, independently of certificate verification.
+		defer h.flag(warn, "capture", tap.err.Error(), 0)
 	}
 	if err != nil {
 		h.flag(fail, "connection", err.Error(), 0)

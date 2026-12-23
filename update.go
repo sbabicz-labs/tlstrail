@@ -33,6 +33,9 @@ func checkUpdate(ctx context.Context) updateInfo {
 		return updateInfo{Text: "Cannot reach GitHub Releases. Try again later.", Failed: true}
 	}
 	defer resp.Body.Close()
+	if resp.StatusCode == http.StatusTooManyRequests || (resp.StatusCode == http.StatusForbidden && resp.Header.Get("X-RateLimit-Remaining") == "0") {
+		return updateInfo{Text: "GitHub's release check is rate limited. Try again later.", Failed: true}
+	}
 	if resp.StatusCode != 200 {
 		return updateInfo{Text: fmt.Sprintf("Cannot check GitHub Releases (HTTP %d).", resp.StatusCode), Failed: true}
 	}

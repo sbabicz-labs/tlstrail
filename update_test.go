@@ -75,7 +75,7 @@ func TestUpdate(t *testing.T) {
 			t.Fatal("invalid update accepted")
 		}
 	}
-	for _, status = range []int{302, 403, 404, 500} {
+	for _, status = range []int{302, 403, 404, 429, 500} {
 		before := calls
 		if u := checkUpdate(t.Context()); !u.Failed || calls != before+1 {
 			t.Fatal("followed redirect or failed open", status)

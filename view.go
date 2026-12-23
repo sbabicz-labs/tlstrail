@@ -57,6 +57,10 @@ var helpers = template.FuncMap{
 	},
 }
 
+func (h hop) HTTPAttempted() bool {
+	return len(h.Steps) > 0 && h.Steps[len(h.Steps)-1].Name == "HTTP"
+}
+
 func (h hop) Routes() []pathCheck {
 	var routes []pathCheck
 	for _, p := range h.Paths {

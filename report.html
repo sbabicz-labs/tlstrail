@@ -95,7 +95,7 @@
 <div><dt>Server name indication</dt><dd>{{or .SNI "Unavailable or IP literal"}}</dd></div>
 <div><dt>Cipher suite</dt><dd><code>{{or .Cipher "Unavailable"}}</code></dd></div>
 <div><dt>Key exchange</dt><dd>{{or .Group "Unavailable"}}{{if .Retry}} · HelloRetryRequest{{end}}</dd></div>
-<div><dt>Request</dt><dd>{{if .HTTPStatus}}HEAD · {{.HTTP}} · {{.HTTPStatus}}{{if .Redirect}} → {{.Redirect}}{{end}}{{else}}No HTTP response{{end}}</dd></div>
+<div><dt>Request</dt><dd>{{if .HTTPStatus}}HEAD · {{.HTTP}} · {{.HTTPStatus}}{{if .Redirect}} → {{.Redirect}}{{end}}{{else if .HTTPAttempted}}HEAD · No response{{else}}No HTTP request sent{{end}}</dd></div>
 </dl><p>Times cover this connection. {{if .Interface}}TCP includes capture setup. {{end}}TLS includes the platform check. Verify covers the additional certificate and policy checks. Online proof lookups run separately.</p></div>
 </details>
 {{end}}
@@ -260,7 +260,7 @@
 </details>
 {{end}}
 {{else}}
-<p class="capture-note">{{if .Interface}}No TCP packets captured on {{.Interface}}. Check the capture finding above.{{else}}TCP capture is off. Use <code>-capture INTERFACE</code> on macOS or Linux to see SYN, ACK, sequence numbers and frame sizes.{{end}}</p>
+<p class="capture-note">{{if .Interface}}No TCP packets captured on {{.Interface}}. Check the connection and capture findings above.{{else}}TCP capture is off. Select an interface in Settings or use <code>-capture INTERFACE</code> on macOS or Linux to see SYN, ACK, sequence numbers and frame sizes.{{end}}</p>
 {{end}}
 {{if .Records}}
 <h3>{{len .Records}} TLS records</h3>
