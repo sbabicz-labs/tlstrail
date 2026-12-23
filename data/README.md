@@ -49,6 +49,8 @@ For a stapled OCSP response, the tool checks the serial and issuer hashes, respo
 - The [Chrome count and diversity rules](https://googlechrome.github.io/CertificateTransparency/ct_policy.html) require two distinct embedded logs for lifetimes up to 180 days and three for longer certificates, with at least one current eligible log. Alternatively, two eligible TLS logs can qualify. Both routes require at least two operators. SCTs available only through OCSP are outside this check.
 - `-proof` contacts up to eight distinct eligible logs per hop. For [RFC 6962](https://www.rfc-editor.org/rfc/rfc6962) logs it authenticates the signed tree head and inclusion path. For [Static CT](https://c2sp.org/static-ct-api@v1.1.0) it authenticates the checkpoint and tiles down to the signed leaf index. A proof binds the observed entry to a signed tree. It does not test consistency across time or observers. Network errors, a pending merge and unavailable log data can leave a proof unconfirmed.
 
+Different logs can be queried concurrently. Tile requests to an individual log run in sequence. A missing partial tile can be replaced by its complete successor. After a log returns HTTP 429, TLS Trail leaves that proof unconfirmed and sends no more requests to that log during the trace.
+
 The [example certificate chain](../testdata/example.pem) and `demo.json` came from `example.com`. The demo is a recorded TLS Trail trace, including capture metadata from a Linux container. Its local address was replaced with `192.0.2.1`. Treat all dates and results in that demo as historical.
 
 Root data carries the [Chromium](chrome.LICENSE) and [Mozilla](nss.LICENSE) notices. See also [third-party notices](../THIRD_PARTY_NOTICES.txt).

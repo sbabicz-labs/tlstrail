@@ -13,6 +13,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"syscall"
 	"time"
 
@@ -126,9 +127,10 @@ func (p *policy) trace(ctx context.Context, u *url.URL, chain []*x509.Certificat
 	if o.proof {
 		proofCtx, cancel := context.WithTimeout(ctx, o.timeout)
 		defer cancel()
+		var limited sync.Map
 		for i := range r.Hops {
 			h := &r.Hops[i]
-			h.CT.prove(proofCtx)
+			h.CT.prove(proofCtx, &limited)
 			for _, s := range h.CT.SCTs {
 				if s.Inclusion == "unconfirmed" {
 					h.flag(warn, "ct_inclusion", "Could not confirm log inclusion. See the proof details.", 1)

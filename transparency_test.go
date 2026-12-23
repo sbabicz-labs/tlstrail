@@ -4,9 +4,15 @@ import (
 	"bytes"
 	"context"
 	"crypto/x509"
+	"errors"
+	"io"
+	"net/http"
 	"os"
+	"sync"
 	"testing"
 	"time"
+
+	"golang.org/x/mod/sumdb/tlog"
 )
 
 func example(t *testing.T) (*policy, []*x509.Certificate) {
@@ -58,11 +64,45 @@ func TestLiveProof(t *testing.T) {
 	r := p.transparency(chain[0], chain[1], nil, p.logTime)
 	ctx, cancel := context.WithTimeout(t.Context(), 30*time.Second)
 	defer cancel()
-	r.prove(ctx)
+	r.prove(ctx, new(sync.Map))
 	for _, s := range r.SCTs {
 		t.Log(s.Log, s.State, s.Inclusion, s.ProofDetail)
 		if s.Inclusion != "verified" {
 			t.Fail()
+		}
+	}
+}
+
+func TestLogThrottling(t *testing.T) {
+	old := publicClient.Transport
+	t.Cleanup(func() { publicClient.Transport = old })
+	status, calls := 429, 0
+	publicClient.Transport = transportFunc(func(r *http.Request) (*http.Response, error) {
+		calls++
+		code := status
+		if calls > 1 {
+			code = 200
+		}
+		return &http.Response{StatusCode: code, Body: io.NopCloser(bytes.NewReader(make([]byte, 256*tlog.HashSize)))}, nil
+	})
+	tr := tiles{t.Context(), "https://log.example/"}
+	partial := tlog.Tile{H: 8, L: 0, N: 1, W: 3}
+	if _, err := tr.ReadTiles([]tlog.Tile{partial, partial}); !errors.Is(err, errLogRate) || calls != 1 {
+		t.Fatal("retried a rate-limited tile", calls, err)
+	}
+	status, calls = 404, 0
+	got, err := tr.ReadTiles([]tlog.Tile{partial})
+	if err != nil || calls != 2 || len(got[0]) != 3*tlog.HashSize {
+		t.Fatal("partial tile fallback", calls, err)
+	}
+
+	status, calls = 429, 0
+	var limited sync.Map
+	for range 2 {
+		r := transparency{SCTs: []timestamp{{Eligible: true, LogID: "one", spec: logSpec{monitor: tr.prefix}}}}
+		r.prove(t.Context(), &limited)
+		if calls != 1 || r.SCTs[0].Inclusion != "unconfirmed" {
+			t.Fatal("rate limit ignored between hops")
 		}
 	}
 }

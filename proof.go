@@ -25,17 +25,29 @@ var publicClient = &http.Client{
 	CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
 }
 
+var (
+	errLogRate    = errors.New("log rate limited this client (HTTP 429). Try again later")
+	errLogMissing = errors.New("log returned HTTP 404")
+)
+
 func fetchProof(ctx context.Context, endpoint string) ([]byte, error) {
 	req, err := http.NewRequestWithContext(ctx, "GET", endpoint, nil)
 	if err != nil || req.URL.Scheme != "https" {
 		return nil, errors.New("invalid log endpoint")
 	}
+	req.Header.Set("User-Agent", "tlstrail/"+version+" (+https://github.com/sbabicz-labs/tlstrail)")
 	resp, err := publicClient.Do(req)
 	if err != nil {
 		return nil, fmt.Errorf("log unavailable: %w", err)
 	}
 	defer resp.Body.Close()
-	if resp.StatusCode != 200 {
+	switch resp.StatusCode {
+	case http.StatusOK:
+	case http.StatusTooManyRequests:
+		return nil, errLogRate
+	case http.StatusNotFound:
+		return nil, errLogMissing
+	default:
 		return nil, fmt.Errorf("log returned HTTP %d", resp.StatusCode)
 	}
 	data, err := io.ReadAll(io.LimitReader(resp.Body, 65537))
@@ -45,12 +57,16 @@ func fetchProof(ctx context.Context, endpoint string) ([]byte, error) {
 	return data, err
 }
 
-func (r *transparency) prove(ctx context.Context) {
+func (r *transparency) prove(ctx context.Context, limited *sync.Map) {
 	var wg sync.WaitGroup
 	seen := map[string]bool{}
 	for i := range r.SCTs {
 		s := &r.SCTs[i]
 		if !s.Eligible {
+			continue
+		}
+		if _, blocked := limited.Load(s.LogID); blocked {
+			s.Inclusion, s.ProofDetail = "unconfirmed", "Rate limited at an earlier hop. No additional lookup sent."
 			continue
 		}
 		if seen[s.LogID] || len(seen) >= 8 {
@@ -67,6 +83,9 @@ func (r *transparency) prove(ctx context.Context) {
 				index, size, err = s.classicProof(ctx)
 			}
 			if err != nil {
+				if errors.Is(err, errLogRate) {
+					limited.Store(s.LogID, true)
+				}
 				s.Inclusion, s.ProofDetail = "unconfirmed", err.Error()
 				return
 			}
@@ -182,32 +201,28 @@ type tiles struct {
 func (tiles) Height() int                     { return 8 }
 func (tiles) SaveTiles([]tlog.Tile, [][]byte) {}
 func (tr tiles) ReadTiles(requests []tlog.Tile) ([][]byte, error) {
+	// Parallelize across logs only. Stop requesting tiles at the first failure.
 	data := make([][]byte, len(requests))
-	failures := make([]error, len(requests))
-	var wg sync.WaitGroup
-	for i, t := range requests {
-		wg.Go(func() {
-			read := func(t tlog.Tile) ([]byte, error) {
-				path := strings.Replace(t.Path(), "tile/8/", "tile/", 1)
-				b, err := fetchProof(tr.ctx, tr.prefix+path)
-				if err == nil && len(b) != t.W*tlog.HashSize {
-					err = errors.New("unexpected tile width")
-				}
-				return b, err
-			}
-			b, err := read(t)
-			if err != nil && t.W < 256 {
-				// Static CT logs may replace a partial tile with its full successor.
-				full := t
-				full.W = 256
-				b, err = read(full)
-				if err == nil {
-					b = b[:t.W*tlog.HashSize]
-				}
-			}
-			data[i], failures[i] = b, err
-		})
+	read := func(t tlog.Tile) ([]byte, error) {
+		path := strings.Replace(t.Path(), "tile/8/", "tile/", 1)
+		b, err := fetchProof(tr.ctx, tr.prefix+path)
+		if err == nil && len(b) != t.W*tlog.HashSize {
+			err = errors.New("unexpected tile width")
+		}
+		return b, err
 	}
-	wg.Wait()
-	return data, errors.Join(failures...)
+	for i, t := range requests {
+		b, err := read(t)
+		if errors.Is(err, errLogMissing) && t.W < 256 {
+			// Static CT logs may replace a partial tile with its full successor.
+			full := t
+			full.W = 256
+			b, err = read(full)
+		}
+		if err != nil {
+			return nil, err
+		}
+		data[i] = b[:t.W*tlog.HashSize]
+	}
+	return data, nil
 }
