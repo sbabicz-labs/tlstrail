@@ -1,6 +1,6 @@
 # Release procedure
 
-Releases are published by a maintainer from a tested commit on `main`. CI runs on Namespace with read-only repository permissions. The checkout action uses a full commit SHA and the Go container uses a manifest digest. Forks and pull requests cannot trigger the release build. CI has no release credentials.
+Releases are published by a maintainer from a tested commit on `main`. CI runs on Namespace with no token permissions. Git fetches the exact public commit without credentials. The Go container uses a manifest digest. No external checkout action or Git cache is required. Forks and pull requests cannot trigger the release build in this repository.
 
 ## Build and compare
 
